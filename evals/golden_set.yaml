@@ -1,0 +1,216 @@
+# ============================================================================
+# 问数智能体评测集
+#
+# 每条用例包含：
+#   question       用户问题
+#   expect_metrics 期望被召回的指标名（对应 metric_info.name）
+#   expect_columns 期望被召回的字段 id（对应 column_info.id，格式 表名.字段名）
+#   expect_rows    期望返回非空结果（用于区分“没答对”和“数据本来就为空”）
+#
+# 说明：教学数仓数据范围是 2024-01-01 ~ 2025-06-30，
+# 因此用例统一使用显式日期，避免“上个月/今年”这类相对时间落在数据范围之外。
+# ============================================================================
+
+cases:
+  - id: Q01
+    question: 2025 年 3 月各门店的营业额排名
+    expect_metrics: [GMV, 门店排名]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_store.store_name
+      - dim_date.year
+      - dim_date.month
+    expect_rows: true
+
+  - id: Q02
+    question: 2025 年第一季度各大区的营业额是多少
+    expect_metrics: [GMV]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_store.region
+      - dim_date.year
+      - dim_date.month
+    expect_rows: true
+
+  - id: Q03
+    question: 2025 年 3 月堂食和外卖的客单价分别是多少
+    expect_metrics: [客单价]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_id
+      - fact_order.channel
+      - fact_order.order_status
+      - dim_date.month
+    expect_rows: true
+
+  - id: Q04
+    question: 2025 年第一季度毛利率低于 30% 的菜品有哪些
+    expect_metrics: [毛利率]
+    expect_columns:
+      - fact_order_item.cost_amount
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_dish.dish_name
+    expect_rows: true
+
+  - id: Q05
+    question: 2025 年 3 月周末和工作日的客流转化率分别是多少
+    expect_metrics: [客流转化率]
+    expect_columns:
+      - fact_order.order_id
+      - fact_order.channel
+      - fact_order.order_status
+      - fact_store_traffic.traffic
+      - dim_date.is_weekend
+    expect_rows: true
+
+  - id: Q06
+    question: 各会员等级的客单价是多少
+    expect_metrics: [客单价]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_id
+      - fact_order.order_status
+      - dim_member.member_level
+    expect_rows: true
+
+  - id: Q07
+    question: 2025 年 1 月到 3 月每个月的营业额趋势
+    expect_metrics: [GMV]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_date.year
+      - dim_date.month
+    expect_rows: true
+
+  - id: Q08
+    question: 2025 年 3 月各品类的销量和毛利率
+    expect_metrics: [菜品销量, 毛利率]
+    expect_columns:
+      - fact_order_item.quantity
+      - fact_order_item.cost_amount
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_category.category_name
+    expect_rows: true
+
+  - id: Q09
+    question: 2025 年 3 月华东地区各城市的桌均消费
+    expect_metrics: [桌均消费]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - fact_store_traffic.table_count
+      - dim_store.region
+      - dim_store.city
+    expect_rows: true
+
+  - id: Q10
+    question: 2025 年 2 月直营店和加盟店的毛利率差异
+    expect_metrics: [毛利率]
+    expect_columns:
+      - fact_order_item.cost_amount
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_store.store_type
+    expect_rows: true
+
+  - id: Q11
+    question: 2025 年 3 月销量最高的 5 个菜品
+    expect_metrics: [菜品销量]
+    expect_columns:
+      - fact_order_item.quantity
+      - fact_order.order_status
+      - dim_dish.dish_name
+    expect_rows: true
+
+  - id: Q12
+    question: 2025 年 3 月外卖和堂食的订单数对比
+    expect_metrics: [订单数]
+    expect_columns:
+      - fact_order.order_id
+      - fact_order.channel
+      - fact_order.order_status
+    expect_rows: true
+
+  - id: Q13
+    question: 2025 年 3 月各门店的进店客流和订单数
+    expect_metrics: [订单数]
+    expect_columns:
+      - fact_store_traffic.traffic
+      - fact_order.order_id
+      - fact_order.order_status
+      - dim_store.store_name
+    expect_rows: true
+
+  - id: Q14
+    question: 2025 年 3 月人均消费最高的门店是哪家
+    expect_metrics: [人均消费]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.guest_count
+      - fact_order.order_status
+      - dim_store.store_name
+    expect_rows: true
+
+  - id: Q15
+    question: 2024 年各季度的营业额
+    expect_metrics: [GMV]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_date.year
+      - dim_date.quarter
+    expect_rows: true
+
+  - id: Q16
+    question: 2025 年 3 月招牌菜和非招牌菜的销量对比
+    expect_metrics: [菜品销量]
+    expect_columns:
+      - fact_order_item.quantity
+      - fact_order.order_status
+      - dim_dish.is_signature
+    expect_rows: true
+
+  - id: Q17
+    question: 2025 年 3 月各渠道的销售额占比
+    expect_metrics: [GMV]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.channel
+      - fact_order.order_status
+    expect_rows: true
+
+  - id: Q18
+    question: 2024 年 12 月营业额最高的门店
+    expect_metrics: [GMV]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_status
+      - dim_store.store_name
+      - dim_date.year
+      - dim_date.month
+    expect_rows: true
+
+  - id: Q19
+    question: 2025 年第一季度各品类的订单数
+    expect_metrics: [订单数]
+    expect_columns:
+      - fact_order.order_id
+      - fact_order.order_status
+      - fact_order_item.order_id
+      - dim_category.category_name
+    expect_rows: true
+
+  - id: Q20
+    question: 2025 年 3 月客单价最高的 3 个门店
+    expect_metrics: [客单价]
+    expect_columns:
+      - fact_order.total_amount
+      - fact_order.order_id
+      - fact_order.order_status
+      - dim_store.store_name
+    expect_rows: true

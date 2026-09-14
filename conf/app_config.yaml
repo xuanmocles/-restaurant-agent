@@ -1,0 +1,50 @@
+logging:
+  file:
+    enable: true
+    level: INFO
+    path: logs
+    rotation: "10 MB"
+    retention: "7 days"
+  console:
+    enable: true
+    level: INFO
+
+db_meta:
+  host: localhost
+  port: 3307
+  user: didilili
+  password: dili123
+  database: restaurant_meta
+
+db_dw:
+  host: localhost
+  port: 3307
+  user: didilili
+  password: dili123
+  database: restaurant_dw
+
+qdrant:
+  host: localhost
+  port: 6335
+  embedding_size: 1024
+
+embedding:
+  host: localhost
+  port: 8082
+  model: BAAI/bge-large-zh-v1.5
+
+es:
+  host: localhost
+  port: 9202
+  index_name: restaurant_value_index
+
+llm:
+    model_name: deepseek-v4-flash          # 替换为 DeepSeek 的模型名
+    api_key: ${oc.env:LLM_API_KEY}         # 保持从环境变量读取
+    base_url: https://api.deepseek.com/v1  # DeepSeek 的 API 地址
+
+auth:
+    # 生产环境请通过 .env 设置 JWT_SECRET，不要使用默认值
+    jwt_secret: ${oc.env:JWT_SECRET,dev-secret-change-me}
+    jwt_algorithm: HS256
+    access_token_expire_minutes: 720

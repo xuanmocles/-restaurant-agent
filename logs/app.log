@@ -1,0 +1,1252 @@
+2026-09-13 14:23:08.310 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:272 - 保存表信息和字段信息到 Meta MySQL
+2026-09-13 14:23:36.688 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:275 - 为字段信息建立向量索引
+2026-09-13 14:23:37.324 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:278 - 为字段取值建立全文索引
+2026-09-13 14:23:37.346 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:284 - 保存指标信息到数据库成功
+2026-09-13 14:23:47.899 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:288 - 为指标信息建立向量索引成功
+2026-09-13 14:24:26.556 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '大区', '第一季度', '统计 2025 年第一季度各大区的营业额，并按营业额从高到低排序', '统计', '排序']
+2026-09-13 14:24:35.793 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '毛利率', '门店排名']
+2026-09-13 14:24:43.438 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.region.华东', 'dim_date.weekday.周一', 'dim_store.region.西南', 'dim_store.region.华南', 'dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4', 'dim_store.region.华北', 'dim_store.status.营业']
+2026-09-13 14:24:43.499 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic', 'dim_category', 'fact_order_item', 'dim_dish']
+2026-09-13 14:24:43.499 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '毛利率', '门店排名']
+2026-09-13 14:24:45.216 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 14:24:50.260 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 14:24:50.283 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 14:24:50.283 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 14:25:00.796 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT s.region AS 大区, SUM(f.total_amount) AS 营业额
+FROM fact_order f
+JOIN dim_store s ON f.store_id = s.store_id
+JOIN dim_date d ON f.date_id = d.date_id
+WHERE f.order_status = '已完成'
+  AND d.year = 2025
+  AND d.month BETWEEN 1 AND 3
+GROUP BY s.region
+ORDER BY 营业额 DESC;
+2026-09-13 14:25:00.838 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 14:25:00.864 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 14:32:27.643 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '上个月各门店的营业额排名', '排名', '门店']
+2026-09-13 14:32:33.477 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业']
+2026-09-13 14:32:39.701 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', '菜品销量', 'GMV', '毛利率', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 14:32:39.945 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'fact_store_traffic', 'dim_dish']
+2026-09-13 14:32:39.945 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', '菜品销量', 'GMV', '毛利率', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 14:32:48.131 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 14:32:53.136 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 14:32:53.171 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 14:32:53.171 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 14:32:59.553 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.store_name AS 门店名称, SUM(fo.total_amount) AS 营业额, RANK() OVER (ORDER BY SUM(fo.total_amount) DESC) AS 排名
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+WHERE fo.order_status = '已完成'
+  AND fo.date_id >= 20260801
+  AND fo.date_id < 20260901
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 营业额 DESC;
+2026-09-13 14:32:59.596 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 14:32:59.602 | INFO     | request_id - 0c4c637c-a68d-4a6d-8bae-777a49a7197a | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[]
+2026-09-13 14:34:45.859 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['统计', '大区', '统计 2025 年第一季度各大区的营业额，并按营业额从高到低排序', '排序', '营业额', '第一季度']
+2026-09-13 14:34:50.696 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '毛利率']
+2026-09-13 14:35:06.456 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业', 'dim_date.weekday.周一', 'dim_store.region.华北', 'dim_store.region.华南', 'dim_store.region.西南', 'dim_store.region.华东']
+2026-09-13 14:35:06.495 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order_item', 'fact_order', 'dim_store', 'dim_member', 'dim_date', 'dim_category', 'dim_dish', 'fact_store_traffic']
+2026-09-13 14:35:06.496 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '毛利率']
+2026-09-13 14:35:07.691 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 14:35:15.557 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 14:35:15.564 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 14:35:15.564 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 14:35:20.958 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT s.region AS 大区, SUM(o.total_amount) AS 营业额
+FROM fact_order o
+JOIN dim_store s ON o.store_id = s.store_id
+JOIN dim_date d ON o.date_id = d.date_id
+WHERE o.order_status = '已完成'
+  AND d.year = 2025
+  AND d.quarter = 'Q1'
+GROUP BY s.region
+ORDER BY 营业额 DESC;
+2026-09-13 14:35:20.971 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 14:35:21.017 | INFO     | request_id - 409ee841-e444-4ec2-a02c-dd55bd887ac5 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 14:43:33.655 | WARNING  | request_id - c2a6389c-1035-4d5b-bb7e-9c50fdccaac7 | app.api.routers.auth_router:login_handler:41 - 登录失败：admin - 用户名或密码不正确
+2026-09-13 14:43:33.858 | INFO     | request_id - 947cc21f-1080-4716-856c-71c5675548cd | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 14:44:20.995 | INFO     | request_id - 552dbe01-eb0a-454d-9b6b-d6a6a04f4467 | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 14:44:28.909 | INFO     | request_id - 8e8835f4-f4c1-48f7-8917-8b62dd5c35de | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 14:44:29.060 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.api.routers.query_router:query_handler:35 - 用户 admin 发起问数：上个月各门店的营业额排名
+2026-09-13 14:44:29.920 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['门店', '上个月各门店的营业额排名', '排名', '营业额']
+2026-09-13 14:44:35.336 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', 'GMV', '菜品销量', '毛利率', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 14:44:39.198 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业']
+2026-09-13 14:44:39.228 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_store', 'dim_dish', 'fact_store_traffic', 'dim_member', 'dim_date']
+2026-09-13 14:44:39.228 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', 'GMV', '菜品销量', '毛利率', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 14:44:46.832 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 14:44:53.828 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 14:44:53.892 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 14:44:53.892 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 14:45:07.469 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  t.门店名称 AS 门店名称,
+  t.营业额 AS 营业额,
+  RANK() OVER (ORDER BY t.营业额 DESC) AS 排名
+FROM (
+  SELECT
+    ds.store_name AS 门店名称,
+    SUM(fo.total_amount) AS 营业额
+  FROM fact_order AS fo
+  JOIN dim_store AS ds ON fo.store_id = ds.store_id
+  JOIN dim_date AS dd ON fo.date_id = dd.date_id
+  WHERE fo.order_status = '已完成'
+    AND dd.year = 2026
+    AND dd.month = 8
+  GROUP BY ds.store_id, ds.store_name
+) AS t
+ORDER BY 排名;
+2026-09-13 14:45:07.515 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 14:45:07.521 | INFO     | request_id - 78dcd29c-1c5f-4363-a9ce-21193ff6a93e | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[]
+2026-09-13 14:45:16.872 | INFO     | request_id - 98b52baf-a53e-4aba-8bfc-b876c04f4432 | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 14:45:16.988 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.api.routers.query_router:query_handler:35 - 用户 admin 发起问数：2025 年 3 月各门店的营业额排名
+2026-09-13 14:45:16.991 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['门店', '2025 年 3 月各门店的营业额排名', '排名', '营业额']
+2026-09-13 14:45:23.255 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', 'GMV', '毛利率', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 14:45:24.765 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业', 'dim_date.quarter.Q3']
+2026-09-13 14:45:24.795 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_store', 'dim_dish', 'fact_store_traffic', 'dim_member', 'dim_date']
+2026-09-13 14:45:24.796 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', 'GMV', '毛利率', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 14:45:29.539 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 14:45:47.253 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 14:45:47.259 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 14:45:47.259 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 14:45:59.692 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+    t.门店名称 AS 门店名称,
+    t.营业额 AS 营业额,
+    RANK() OVER (ORDER BY t.营业额 DESC) AS 排名
+FROM (
+    SELECT
+        ds.store_name AS 门店名称,
+        SUM(fo.total_amount) AS 营业额
+    FROM fact_order fo
+    JOIN dim_store ds ON fo.store_id = ds.store_id
+    JOIN dim_date dd ON fo.date_id = dd.date_id
+    WHERE fo.order_status = '已完成'
+      AND dd.`year` = 2025
+      AND dd.`month` = 3
+    GROUP BY ds.store_id, ds.store_name
+) t
+ORDER BY t.营业额 DESC;
+2026-09-13 14:45:59.698 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 14:45:59.713 | INFO     | request_id - 36386f9c-f6f5-47a3-aff1-01429eb36aee | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '南京新街口店', '营业额': Decimal('59339.35'), '排名': 1}, {'门店名称': '深圳南山店', '营业额': Decimal('46536.45'), '排名': 2}, {'门店名称': '上海静安店', '营业额': Decimal('43350.25'), '排名': 3}, {'门店名称': '广州天河店', '营业额': Decimal('34944.25'), '排名': 4}, {'门店名称': '北京国贸店', '营业额': Decimal('27331.80'), '排名': 5}, {'门店名称': '杭州西湖店', '营业额': Decimal('26019.35'), '排名': 6}, {'门店名称': '上海浦东店', '营业额': Decimal('25954.55'), '排名': 7}, {'门店名称': '成都春熙路店', '营业额': Decimal('22740.15'), '排名': 8}]
+2026-09-13 14:46:17.088 | INFO     | request_id - 4b1a8bc1-35d7-4e38-9c80-32bbfe35c5c5 | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 14:50:13.567 | INFO     | request_id - 86193f3d-8d0f-4bec-bec1-46b356ccccb5 | app.api.routers.auth_router:login_handler:46 - 登录成功：admin（admin）
+2026-09-13 15:39:04.450 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['门店', '2025 年 3 月各门店的营业额排名', '排名', '营业额']
+2026-09-13 15:39:10.691 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_store.status.营业']
+2026-09-13 15:39:14.083 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', 'GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:39:14.952 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_store', 'fact_store_traffic', 'fact_order', 'dim_dish', 'fact_order_item', 'dim_member', 'dim_date']
+2026-09-13 15:39:14.953 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', 'GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:39:20.144 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_store', 'fact_order']
+2026-09-13 15:39:25.021 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:39:25.090 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:39:25.090 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:39:29.578 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.store_name AS 门店名称,
+       SUM(fo.total_amount) AS 营业额,
+       RANK() OVER (ORDER BY SUM(fo.total_amount) DESC) AS 营业额排名
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.month = 3
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 营业额 DESC;
+2026-09-13 15:39:29.638 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:39:29.672 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '南京新街口店', '营业额': Decimal('59339.35'), '营业额排名': 1}, {'门店名称': '深圳南山店', '营业额': Decimal('46536.45'), '营业额排名': 2}, {'门店名称': '上海静安店', '营业额': Decimal('43350.25'), '营业额排名': 3}, {'门店名称': '广州天河店', '营业额': Decimal('34944.25'), '营业额排名': 4}, {'门店名称': '北京国贸店', '营业额': Decimal('27331.80'), '营业额排名': 5}, {'门店名称': '杭州西湖店', '营业额': Decimal('26019.35'), '营业额排名': 6}, {'门店名称': '上海浦东店', '营业额': Decimal('25954.55'), '营业额排名': 7}, {'门店名称': '成都春熙路店', '营业额': Decimal('22740.15'), '营业额排名': 8}]
+2026-09-13 15:39:29.683 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['第一季度', '2025 年第一季度各大区的营业额是多少', '大区', '营业额']
+2026-09-13 15:39:36.104 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:39:40.661 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.region.华南', 'dim_date.quarter.Q1', 'dim_store.status.营业', 'dim_date.weekday.周一', 'dim_store.region.华东', 'dim_store.region.西南', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4', 'dim_store.region.华北']
+2026-09-13 15:39:40.694 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_store', 'fact_order', 'fact_store_traffic', 'dim_category', 'fact_order_item', 'dim_member', 'dim_date', 'dim_dish']
+2026-09-13 15:39:40.694 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:39:41.974 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:39:52.719 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_store', 'fact_order']
+2026-09-13 15:39:52.724 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:39:52.725 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:39:54.569 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.region AS 大区, SUM(fo.total_amount) AS 营业额
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE dd.year = 2025
+  AND dd.quarter = 'Q1'
+  AND fo.order_status = '已完成'
+GROUP BY ds.region;
+2026-09-13 15:39:54.575 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:39:54.615 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 15:40:20.720 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['门店', '营业额', '2025 年 3 月各门店的营业额排名', '排名']
+2026-09-13 15:40:25.048 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', 'GMV', '菜品销量', '客流转化率', '毛利率', '订单数', '客单价', '人均消费']
+2026-09-13 15:40:33.972 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_store.status.营业', 'fact_order.order_status.已完成']
+2026-09-13 15:40:34.038 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic', 'dim_dish', 'fact_order_item']
+2026-09-13 15:40:34.038 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', 'GMV', '菜品销量', '客流转化率', '毛利率', '订单数', '客单价', '人均消费']
+2026-09-13 15:40:43.881 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 15:40:56.905 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:40:56.966 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:40:56.967 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:41:00.836 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  ds.store_name AS 门店,
+  SUM(fo.total_amount) AS 营业额,
+  RANK() OVER (ORDER BY SUM(fo.total_amount) DESC) AS 排名
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+WHERE fo.order_status = '已完成'
+  AND fo.date_id BETWEEN 20250301 AND 20250331
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 排名, 营业额 DESC;
+2026-09-13 15:41:00.885 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:41:00.903 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店': '南京新街口店', '营业额': Decimal('59339.35'), '排名': 1}, {'门店': '深圳南山店', '营业额': Decimal('46536.45'), '排名': 2}, {'门店': '上海静安店', '营业额': Decimal('43350.25'), '排名': 3}, {'门店': '广州天河店', '营业额': Decimal('34944.25'), '排名': 4}, {'门店': '北京国贸店', '营业额': Decimal('27331.80'), '排名': 5}, {'门店': '杭州西湖店', '营业额': Decimal('26019.35'), '排名': 6}, {'门店': '上海浦东店', '营业额': Decimal('25954.55'), '排名': 7}, {'门店': '成都春熙路店', '营业额': Decimal('22740.15'), '排名': 8}]
+2026-09-13 15:41:00.911 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['第一季度', '营业额', '大区', '2025 年第一季度各大区的营业额是多少']
+2026-09-13 15:41:05.244 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:41:09.726 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_store.status.营业']
+2026-09-13 15:41:09.763 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_store', 'dim_category', 'fact_order', 'fact_store_traffic', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish']
+2026-09-13 15:41:09.764 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:41:10.896 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:41:15.424 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_store', 'fact_order']
+2026-09-13 15:41:15.430 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:41:15.430 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:41:20.403 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.region AS 大区, SUM(fo.total_amount) AS 营业额 FROM fact_order fo JOIN dim_store ds ON fo.store_id = ds.store_id JOIN dim_date dd ON fo.date_id = dd.date_id WHERE fo.order_status = '已完成' AND dd.year = 2025 AND dd.quarter = 'Q1' GROUP BY ds.region;
+2026-09-13 15:41:20.446 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:41:20.473 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 15:41:20.485 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月堂食和外卖的客单价分别是多少', '堂食', '外卖', '单价']
+2026-09-13 15:41:27.657 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客单价', '人均消费', '订单数', 'GMV', '客流转化率', '桌均消费', '菜品销量', '毛利率']
+2026-09-13 15:41:28.799 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['fact_order.channel.外卖', 'fact_order.order_status.已完成', 'fact_order.channel.堂食', 'dim_date.quarter.Q3']
+2026-09-13 15:41:33.693 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish', 'fact_store_traffic']
+2026-09-13 15:41:33.693 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客单价', '人均消费', '订单数', 'GMV', '客流转化率', '桌均消费', '菜品销量', '毛利率']
+2026-09-13 15:41:35.142 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 15:41:42.485 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order']
+2026-09-13 15:41:42.490 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:41:42.490 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:41:46.725 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT f.channel AS 渠道,
+       SUM(f.total_amount) / COUNT(f.order_id) AS 客单价
+FROM fact_order f
+JOIN dim_date d ON f.date_id = d.date_id
+WHERE d.year = 2025
+  AND d.month = 3
+  AND f.order_status = '已完成'
+  AND f.channel IN ('堂食', '外卖')
+GROUP BY f.channel;
+2026-09-13 15:41:46.770 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:41:46.781 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '堂食', '客单价': Decimal('120.341410')}, {'渠道': '外卖', '客单价': Decimal('120.858263')}]
+2026-09-13 15:41:46.790 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['毛利率', '低于', '第一季度', '菜品', '2025 年第一季度毛利率低于 30% 的菜品有哪些']
+2026-09-13 15:41:53.153 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', '客单价', '客流转化率', '订单数', 'GMV', '菜品销量']
+2026-09-13 15:42:04.556 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4', 'dim_category.parent_category.汤品', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜', 'dim_date.weekday.周一']
+2026-09-13 15:42:04.587 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'dim_dish', 'fact_order_item', 'dim_category', 'fact_store_traffic']
+2026-09-13 15:42:04.587 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', '客单价', '客流转化率', '订单数', 'GMV', '菜品销量']
+2026-09-13 15:42:06.425 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率']
+2026-09-13 15:42:19.467 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_dish', 'fact_order_item']
+2026-09-13 15:42:19.472 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:42:19.472 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:42:49.775 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+    d.dish_id AS `菜品ID`,
+    d.dish_name AS `菜品`,
+    ROUND((SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0), 4) AS `毛利率`
+FROM fact_order_item oi
+JOIN fact_order o ON oi.order_id = o.order_id
+JOIN dim_dish d ON oi.dish_id = d.dish_id
+JOIN dim_date dt ON o.date_id = dt.date_id
+WHERE o.order_status = '已完成'
+  AND dt.`year` = 2025
+  AND dt.`quarter` = 1
+GROUP BY d.dish_id, d.dish_name
+HAVING (SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0) < 0.30;
+2026-09-13 15:42:49.825 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:42:49.831 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[]
+2026-09-13 15:42:49.839 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['转化率', '2025 年 3 月周末和工作日的客流转化率分别是多少', '客流', '工作日']
+2026-09-13 15:42:54.876 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_date.weekday.周六', 'dim_date.weekday.周一', 'dim_date.weekday.周二', 'dim_date.weekday.周三', 'dim_date.weekday.周日', 'dim_date.weekday.周四', 'dim_store.province.四川省', 'dim_date.weekday.周五', 'dim_dish.dish_name.五粮春']
+2026-09-13 15:42:56.612 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客流转化率', '人均消费', '客单价', 'GMV', '订单数', '菜品销量', '复购率', '毛利率']
+2026-09-13 15:43:26.239 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'fact_order', 'dim_member', 'dim_store', 'fact_store_traffic', 'fact_order_item', 'dim_dish']
+2026-09-13 15:43:26.239 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客流转化率', '人均消费', '客单价', 'GMV', '订单数', '菜品销量', '复购率', '毛利率']
+2026-09-13 15:43:27.050 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客流转化率']
+2026-09-13 15:43:45.334 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'fact_order', 'fact_store_traffic']
+2026-09-13 15:43:45.339 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:43:45.339 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:44:04.681 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.api.routers.query_router:query_handler:35 - 用户 admin 发起问数：上个月各门店的营业额排名
+2026-09-13 15:44:05.542 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '排名', '门店', '上个月各门店的营业额排名']
+2026-09-13 15:44:11.381 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：WITH target_dates AS (
+  SELECT date_id, is_weekend
+  FROM dim_date
+  WHERE year = 2025
+    AND month = 3
+),
+order_agg AS (
+  SELECT
+    fo.date_id,
+    COUNT(*) AS completed_dinein_orders
+  FROM fact_order fo
+  JOIN target_dates td ON fo.date_id = td.date_id
+  WHERE fo.order_status = '已完成'
+    AND fo.channel = '堂食'
+  GROUP BY fo.date_id
+),
+traffic_agg AS (
+  SELECT
+    fst.date_id,
+    SUM(fst.traffic) AS traffic
+  FROM fact_store_traffic fst
+  JOIN target_dates td ON fst.date_id = td.date_id
+  GROUP BY fst.date_id
+)
+SELECT
+  CASE WHEN td.is_weekend = 1 THEN '周末' ELSE '工作日' END AS 日期类型,
+  ROUND(COALESCE(SUM(oa.completed_dinein_orders), 0) / NULLIF(SUM(ta.traffic), 0), 4) AS 客流转化率
+FROM target_dates td
+LEFT JOIN order_agg oa ON oa.date_id = td.date_id
+LEFT JOIN traffic_agg ta ON ta.date_id = td.date_id
+GROUP BY td.is_weekend
+ORDER BY td.is_weekend;
+2026-09-13 15:44:11.385 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '门店排名', '毛利率']
+2026-09-13 15:44:11.411 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:44:11.449 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'日期类型': '工作日', '客流转化率': Decimal('0.0361')}, {'日期类型': '周末', '客流转化率': Decimal('0.0346')}]
+2026-09-13 15:44:11.461 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['会员', '单价', '各会员等级的客单价是多少']
+2026-09-13 15:44:15.322 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业', 'fact_order.order_status.已完成']
+2026-09-13 15:44:15.358 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'fact_store_traffic', 'dim_dish', 'dim_member', 'dim_date', 'fact_order_item']
+2026-09-13 15:44:15.359 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费', '门店排名', '毛利率']
+2026-09-13 15:44:18.840 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客单价', '人均消费', '桌均消费', '订单数', '复购率', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 15:44:20.044 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 15:44:26.079 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_member.member_level.黄金', 'dim_member.member_level.白银', 'dim_member.member_level.铂金', 'fact_order.order_status.已完成', 'dim_member.member_level.普通']
+2026-09-13 15:44:26.108 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_member', 'dim_dish', 'fact_order', 'fact_order_item', 'dim_store', 'fact_store_traffic', 'dim_date']
+2026-09-13 15:44:26.109 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客单价', '人均消费', '桌均消费', '订单数', '复购率', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 15:44:27.268 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 15:44:37.193 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_member', 'fact_order']
+2026-09-13 15:44:37.197 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:44:37.198 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:44:41.457 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT m.member_level AS 会员等级, ROUND(SUM(f.total_amount) / COUNT(*), 2) AS 客单价
+FROM fact_order f
+JOIN dim_member m ON f.member_id = m.member_id
+WHERE f.order_status = '已完成'
+GROUP BY m.member_level;
+2026-09-13 15:44:41.500 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:44:41.630 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'会员等级': '白银', '客单价': Decimal('120.79')}, {'会员等级': '铂金', '客单价': Decimal('118.54')}, {'会员等级': '普通', '客单价': Decimal('123.25')}, {'会员等级': '黄金', '客单价': Decimal('119.11')}]
+2026-09-13 15:44:41.637 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:44:41.641 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 1 月到 3 月每个月的营业额趋势', '趋势', '营业额']
+2026-09-13 15:44:41.667 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:44:41.668 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:44:47.038 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:44:48.095 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q1', 'dim_date.quarter.Q3', 'dim_date.quarter.Q2', 'dim_store.status.营业', 'dim_date.weekday.周一']
+2026-09-13 15:44:48.128 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish', 'fact_store_traffic']
+2026-09-13 15:44:48.128 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:44:49.400 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:44:49.533 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  ds.store_name AS 门店名称,
+  SUM(fo.total_amount) AS 营业额,
+  RANK() OVER (ORDER BY SUM(fo.total_amount) DESC) AS 排名
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2026
+  AND dd.month = 8
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 排名;
+2026-09-13 15:44:49.580 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:44:49.586 | INFO     | request_id - 4d5329e8-adcb-4d1a-ad65-50d3f9be45ef | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[]
+2026-09-13 15:44:52.925 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order']
+2026-09-13 15:44:52.929 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:44:52.929 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:45:00.513 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT DATE_FORMAT(STR_TO_DATE(CAST(date_id AS CHAR), '%Y%m%d'), '%Y-%m') AS `月份`,
+       SUM(total_amount) AS `营业额`
+FROM fact_order
+WHERE order_status = '已完成'
+  AND date_id >= 20250101
+  AND date_id < 20250401
+GROUP BY DATE_FORMAT(STR_TO_DATE(CAST(date_id AS CHAR), '%Y%m%d'), '%Y-%m')
+ORDER BY `月份`;
+2026-09-13 15:45:00.570 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:45:00.599 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'月份': '2025-01', '营业额': Decimal('304911.65')}, {'月份': '2025-02', '营业额': Decimal('271341.90')}, {'月份': '2025-03', '营业额': Decimal('286216.15')}]
+2026-09-13 15:45:00.607 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['品类', '毛利率', '2025 年 3 月各品类的销量和毛利率', '销量']
+2026-09-13 15:45:05.859 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '门店排名', '复购率']
+2026-09-13 15:45:12.585 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3']
+2026-09-13 15:45:25.815 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_category', 'dim_dish', 'dim_store', 'fact_order_item', 'dim_member', 'fact_order', 'fact_store_traffic', 'dim_date']
+2026-09-13 15:45:25.815 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '门店排名', '复购率']
+2026-09-13 15:45:27.320 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['菜品销量', '毛利率']
+2026-09-13 15:45:38.454 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_category', 'dim_dish', 'fact_order_item', 'fact_order']
+2026-09-13 15:45:38.459 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:45:38.459 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:45:50.253 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+    c.category_name AS 品类,
+    SUM(oi.quantity) AS 销量,
+    ROUND((SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0), 4) AS 毛利率
+FROM fact_order AS o
+JOIN fact_order_item AS oi
+    ON o.order_id = oi.order_id
+JOIN dim_dish AS d
+    ON oi.dish_id = d.dish_id
+JOIN dim_category AS c
+    ON d.category_id = c.category_id
+JOIN dim_date AS dt
+    ON o.date_id = dt.date_id
+WHERE o.order_status = '已完成'
+    AND dt.year = 2025
+    AND dt.month = 3
+GROUP BY c.category_id, c.category_name
+ORDER BY SUM(oi.quantity) DESC;
+2026-09-13 15:45:50.262 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:45:50.316 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'品类': '川菜', '销量': Decimal('816'), '毛利率': Decimal('0.6312')}, {'品类': '点心', '销量': Decimal('697'), '毛利率': Decimal('0.5844')}, {'品类': '凉拌菜', '销量': Decimal('654'), '毛利率': Decimal('0.7496')}, {'品类': '家常菜', '销量': Decimal('647'), '毛利率': Decimal('0.6700')}, {'品类': '粤菜', '销量': Decimal('644'), '毛利率': Decimal('0.5242')}, {'品类': '特色小吃', '销量': Decimal('524'), '毛利率': Decimal('0.5874')}, {'品类': '米饭面食', '销量': Decimal('510'), '毛利率': Decimal('0.7299')}, {'品类': '茶饮', '销量': Decimal('477'), '毛利率': Decimal('0.8016')}, {'品类': '炸物', '销量': Decimal('380'), '毛利率': Decimal('0.5427')}, {'品类': '果汁', '销量': Decimal('346'), '毛利率': Decimal('0.6680')}, {'品类': '啤酒', '销量': Decimal('345'), '毛利率': Decimal('0.3394')}, {'品类': '白酒', '销量': Decimal('334'), '毛利率': Decimal('0.2387')}, {'品类': '炖汤', '销量': Decimal('323'), '毛利率': Decimal('0.4746')}, {'品类': '西式甜品', '销量': Decimal('310'), '毛利率': Decimal('0.5591')}, {'品类': '中式甜品', '销量': Decimal('307'), '毛利率': Decimal('0.6425')}, {'品类': '卤味', '销量': Decimal('281'), '毛利率': Decimal('0.5304')}, {'品类': '例汤', '销量': Decimal('280'), '毛利率': Decimal('0.6973')}]
+2026-09-13 15:45:50.327 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['消费', '华东地区', '2025 年 3 月华东地区各城市的桌均消费', '城市', '桌均']
+2026-09-13 15:45:56.329 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客单价', '人均消费', 'GMV', '桌均消费']
+2026-09-13 15:46:00.947 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.region.华东', 'dim_date.quarter.Q3']
+2026-09-13 15:46:21.640 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_dish', 'fact_order', 'fact_order_item', 'dim_store', 'fact_store_traffic', 'dim_category', 'dim_member', 'dim_date']
+2026-09-13 15:46:21.640 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客单价', '人均消费', 'GMV', '桌均消费']
+2026-09-13 15:46:22.715 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['桌均消费']
+2026-09-13 15:46:29.567 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store', 'fact_store_traffic']
+2026-09-13 15:46:29.572 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:46:29.572 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:46:39.733 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  s.city AS 城市,
+  ROUND(SUM(o.total_amount) / NULLIF(SUM(t.table_count), 0), 2) AS 桌均消费
+FROM dim_store s
+JOIN (
+  SELECT fo.store_id, SUM(fo.total_amount) AS total_amount
+  FROM fact_order fo
+  JOIN dim_date d ON fo.date_id = d.date_id
+  WHERE fo.order_status = '已完成'
+    AND d.year = 2025
+    AND d.month = 3
+  GROUP BY fo.store_id
+) o ON o.store_id = s.store_id
+JOIN (
+  SELECT fst.store_id, SUM(fst.table_count) AS table_count
+  FROM fact_store_traffic fst
+  JOIN dim_date d ON fst.date_id = d.date_id
+  WHERE d.year = 2025
+    AND d.month = 3
+  GROUP BY fst.store_id
+) t ON t.store_id = s.store_id
+WHERE s.region = '华东'
+GROUP BY s.city
+ORDER BY 桌均消费 DESC;
+2026-09-13 15:46:39.776 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:46:39.792 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'城市': '杭州', '桌均消费': Decimal('27.86')}, {'城市': '南京', '桌均消费': Decimal('26.51')}, {'城市': '上海', '桌均消费': Decimal('26.18')}]
+2026-09-13 15:46:39.799 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['直营店', '毛利率', '差异', '加盟店', '2025 年 2 月直营店和加盟店的毛利率差异']
+2026-09-13 15:46:43.713 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q2', 'dim_store.store_type.直营', 'dim_store.store_name.上海静安店', 'dim_store.store_name.杭州西湖店', 'dim_store.store_name.广州天河店', 'dim_store.store_name.深圳南山店', 'dim_store.store_name.北京国贸店', 'dim_store.store_name.成都春熙路店', 'dim_store.store_name.南京新街口店', 'dim_store.store_name.上海浦东店', 'dim_store.store_name.苏州工业园店', 'dim_store.store_type.加盟']
+2026-09-13 15:46:47.039 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', 'GMV', '门店排名', '客流转化率', '菜品销量', '复购率']
+2026-09-13 15:46:55.638 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic', 'fact_order_item', 'dim_dish', 'dim_category']
+2026-09-13 15:46:55.639 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', 'GMV', '门店排名', '客流转化率', '菜品销量', '复购率']
+2026-09-13 15:46:57.028 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率']
+2026-09-13 15:47:03.331 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store', 'fact_order_item']
+2026-09-13 15:47:03.335 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:47:03.335 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:47:25.261 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  ROUND(
+    (
+      SUM(CASE WHEN ds.store_type = '直营' THEN fo.total_amount ELSE 0 END) -
+      SUM(CASE WHEN ds.store_type = '直营' THEN COALESCE(oi.cost_amount, 0) ELSE 0 END)
+    ) / NULLIF(SUM(CASE WHEN ds.store_type = '直营' THEN fo.total_amount ELSE 0 END), 0) * 100,
+    2
+  ) AS `直营毛利率`,
+  ROUND(
+    (
+      SUM(CASE WHEN ds.store_type = '加盟' THEN fo.total_amount ELSE 0 END) -
+      SUM(CASE WHEN ds.store_type = '加盟' THEN COALESCE(oi.cost_amount, 0) ELSE 0 END)
+    ) / NULLIF(SUM(CASE WHEN ds.store_type = '加盟' THEN fo.total_amount ELSE 0 END), 0) * 100,
+    2
+  ) AS `加盟毛利率`,
+  ROUND(
+    (
+      (
+        SUM(CASE WHEN ds.store_type = '直营' THEN fo.total_amount ELSE 0 END) -
+        SUM(CASE WHEN ds.store_type = '直营' THEN COALESCE(oi.cost_amount, 0) ELSE 0 END)
+      ) / NULLIF(SUM(CASE WHEN ds.store_type = '直营' THEN fo.total_amount ELSE 0 END), 0)
+      -
+      (
+        SUM(CASE WHEN ds.store_type = '加盟' THEN fo.total_amount ELSE 0 END) -
+        SUM(CASE WHEN ds.store_type = '加盟' THEN COALESCE(oi.cost_amount, 0) ELSE 0 END)
+      ) / NULLIF(SUM(CASE WHEN ds.store_type = '加盟' THEN fo.total_amount ELSE 0 END), 0)
+    ) * 100,
+    2
+  ) AS `毛利率差异`
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+LEFT JOIN (
+  SELECT order_id, SUM(cost_amount) AS cost_amount
+  FROM fact_order_item
+  GROUP BY order_id
+) oi ON fo.order_id = oi.order_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.month = 2
+  AND ds.store_type IN ('直营', '加盟');
+2026-09-13 15:47:25.313 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:47:25.618 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'直营毛利率': Decimal('53.57'), '加盟毛利率': Decimal('50.98'), '毛利率差异': Decimal('2.59')}]
+2026-09-13 15:47:25.626 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['菜品', '最高', '2025 年 3 月销量最高的 5 个菜品', '月销量']
+2026-09-13 15:47:31.156 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '桌均消费', '人均消费', '门店排名', '复购率']
+2026-09-13 15:47:37.784 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'fact_order.order_status.已完成', 'dim_category.parent_category.汤品', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜']
+2026-09-13 15:47:40.646 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order_item', 'fact_order', 'dim_store', 'dim_member', 'dim_date', 'dim_dish', 'dim_category', 'fact_store_traffic']
+2026-09-13 15:47:40.646 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '桌均消费', '人均消费', '门店排名', '复购率']
+2026-09-13 15:47:41.597 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['菜品销量']
+2026-09-13 15:47:48.450 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order_item', 'fact_order', 'dim_dish']
+2026-09-13 15:47:48.456 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:47:48.457 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:47:50.869 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT d.dish_name AS 菜品, SUM(oi.quantity) AS 销量
+FROM fact_order_item oi
+JOIN fact_order o ON oi.order_id = o.order_id
+JOIN dim_date dt ON o.date_id = dt.date_id
+JOIN dim_dish d ON oi.dish_id = d.dish_id
+WHERE o.order_status = '已完成'
+  AND dt.year = 2025
+  AND dt.month = 3
+GROUP BY d.dish_id, d.dish_name
+ORDER BY 销量 DESC
+LIMIT 5;
+2026-09-13 15:47:50.912 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:47:50.940 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品': '薯条', '销量': Decimal('195')}, {'菜品': '炸鸡翅', '销量': Decimal('185')}, {'菜品': '牛肉炒面', '销量': Decimal('185')}, {'菜品': '煎饺', '销量': Decimal('184')}, {'菜品': '瑶柱蒸蛋', '销量': Decimal('183')}]
+2026-09-13 15:47:50.950 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['外卖', '2025 年 3 月外卖和堂食的订单数对比', '对比', '堂食', '订单数']
+2026-09-13 15:47:54.556 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['fact_order.channel.外卖', 'fact_order.channel.堂食', 'dim_date.quarter.Q3']
+2026-09-13 15:47:56.929 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '桌均消费', '毛利率']
+2026-09-13 15:48:07.707 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish', 'dim_category', 'fact_store_traffic']
+2026-09-13 15:48:07.707 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '桌均消费', '毛利率']
+2026-09-13 15:48:08.972 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 15:48:13.957 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order']
+2026-09-13 15:48:13.962 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:48:13.962 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:48:21.095 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT fo.channel AS `渠道`, COUNT(DISTINCT fo.order_id) AS `订单数`
+FROM fact_order fo
+JOIN dim_date d ON fo.date_id = d.date_id
+WHERE d.`year` = 2025
+  AND d.`month` = 3
+  AND fo.order_status = '已完成'
+  AND fo.channel IN ('外卖', '堂食')
+GROUP BY fo.channel;
+2026-09-13 15:48:21.103 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:48:21.114 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '堂食', '订单数': 1333}, {'渠道': '外卖', '订单数': 714}]
+2026-09-13 15:48:21.123 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月各门店的进店客流和订单数', '客流', '门店', '进店', '订单数']
+2026-09-13 15:48:26.685 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '门店排名']
+2026-09-13 15:48:30.623 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_store.store_name.上海静安店', 'dim_store.store_name.杭州西湖店', 'dim_store.store_name.广州天河店', 'dim_store.store_name.深圳南山店', 'dim_store.store_name.北京国贸店', 'dim_store.store_name.成都春熙路店', 'dim_store.store_name.南京新街口店', 'dim_store.store_name.上海浦东店', 'dim_store.store_name.苏州工业园店']
+2026-09-13 15:48:44.121 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_store_traffic', 'dim_store', 'fact_order', 'dim_member', 'dim_date', 'dim_dish', 'fact_order_item']
+2026-09-13 15:48:44.122 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '门店排名']
+2026-09-13 15:48:46.247 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 15:49:09.272 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_store_traffic', 'dim_store', 'fact_order']
+2026-09-13 15:49:09.277 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:49:09.277 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:49:25.674 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：WITH traffic_agg AS (
+    SELECT
+        t.store_id,
+        SUM(t.traffic) AS `进店客流`
+    FROM fact_store_traffic t
+    JOIN dim_date d
+        ON t.date_id = d.date_id
+    WHERE d.year = 2025
+      AND d.month = 3
+    GROUP BY t.store_id
+),
+order_agg AS (
+    SELECT
+        o.store_id,
+        COUNT(DISTINCT o.order_id) AS `订单数`
+    FROM fact_order o
+    JOIN dim_date d
+        ON o.date_id = d.date_id
+    WHERE o.order_status = '已完成'
+      AND d.year = 2025
+      AND d.month = 3
+    GROUP BY o.store_id
+)
+SELECT
+    s.store_name AS `门店`,
+    COALESCE(t.`进店客流`, 0) AS `进店客流`,
+    COALESCE(o.`订单数`, 0) AS `订单数`
+FROM dim_store s
+LEFT JOIN traffic_agg t
+    ON s.store_id = t.store_id
+LEFT JOIN order_agg o
+    ON s.store_id = o.store_id
+ORDER BY s.store_id;
+2026-09-13 15:49:25.717 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:49:25.735 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店': '上海静安店', '进店客流': Decimal('5952'), '订单数': 376}, {'门店': '上海浦东店', '进店客流': Decimal('3247'), '订单数': 200}, {'门店': '杭州西湖店', '进店客流': Decimal('3261'), '订单数': 207}, {'门店': '南京新街口店', '进店客流': Decimal('7611'), '订单数': 488}, {'门店': '广州天河店', '进店客流': Decimal('4444'), '订单数': 288}, {'门店': '深圳南山店', '进店客流': Decimal('6368'), '订单数': 407}, {'门店': '北京国贸店', '进店客流': Decimal('3709'), '订单数': 230}, {'门店': '成都春熙路店', '进店客流': Decimal('2932'), '订单数': 179}, {'门店': '苏州工业园店', '进店客流': Decimal('0'), '订单数': 0}]
+2026-09-13 15:49:25.742 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['消费', '门店', '最高', '2025 年 3 月人均消费最高的门店是哪家']
+2026-09-13 15:49:34.981 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客单价', '人均消费', 'GMV', '桌均消费', '门店排名', '订单数', '客流转化率', '菜品销量']
+2026-09-13 15:49:35.128 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3']
+2026-09-13 15:49:35.160 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_dish', 'fact_order', 'fact_order_item', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic']
+2026-09-13 15:49:35.161 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客单价', '人均消费', 'GMV', '桌均消费', '门店排名', '订单数', '客流转化率', '菜品销量']
+2026-09-13 15:49:37.106 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['人均消费']
+2026-09-13 15:49:48.566 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 15:49:48.571 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:49:48.571 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:49:56.931 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  ds.store_name AS 门店名称,
+  SUM(fo.total_amount) / SUM(fo.guest_count) AS 人均消费
+FROM fact_order AS fo
+JOIN dim_store AS ds ON fo.store_id = ds.store_id
+JOIN dim_date AS dd ON fo.date_id = dd.date_id
+WHERE fo.order_status = '已完成'
+  AND fo.guest_count > 0
+  AND dd.year = 2025
+  AND dd.month = 3
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 人均消费 DESC
+LIMIT 1;
+2026-09-13 15:49:56.973 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:49:56.984 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '杭州西湖店', '人均消费': Decimal('41.130418')}]
+2026-09-13 15:49:56.992 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '2024 年各季度的营业额', '季度']
+2026-09-13 15:50:03.423 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:50:05.710 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周三', 'dim_date.weekday.周二', 'dim_store.status.营业', 'dim_date.weekday.周四', 'dim_store.province.四川省', 'dim_date.weekday.周一']
+2026-09-13 15:50:05.757 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish', 'fact_store_traffic']
+2026-09-13 15:50:05.757 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客单价', '客流转化率', '人均消费']
+2026-09-13 15:50:06.917 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:50:11.186 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date']
+2026-09-13 15:50:11.191 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:50:11.192 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:50:14.195 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT d.quarter AS 季度, SUM(o.total_amount) AS 营业额
+FROM fact_order AS o
+JOIN dim_date AS d ON o.date_id = d.date_id
+WHERE o.order_status = '已完成'
+  AND d.date_id >= 20240101
+  AND d.date_id <= 20241231
+GROUP BY d.quarter
+ORDER BY d.quarter;
+2026-09-13 15:50:14.242 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:50:14.309 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'季度': 'Q1', '营业额': Decimal('800202.90')}, {'季度': 'Q2', '营业额': Decimal('784897.70')}, {'季度': 'Q3', '营业额': Decimal('778980.40')}, {'季度': 'Q4', '营业额': Decimal('858604.20')}]
+2026-09-13 15:50:14.319 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['对比', '招牌菜', '2025 年 3 月招牌菜和非招牌菜的销量对比', '销量']
+2026-09-13 15:50:20.733 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜']
+2026-09-13 15:50:23.606 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '桌均消费', '人均消费', '复购率']
+2026-09-13 15:50:43.770 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_dish', 'fact_order_item', 'fact_order', 'fact_store_traffic', 'dim_store', 'dim_member', 'dim_date', 'dim_category']
+2026-09-13 15:50:43.770 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '毛利率', '桌均消费', '人均消费', '复购率']
+2026-09-13 15:50:44.863 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['菜品销量']
+2026-09-13 15:50:49.058 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_dish', 'fact_order_item', 'fact_order']
+2026-09-13 15:50:49.062 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:50:49.062 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:51:00.925 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  CASE WHEN d.is_signature = 1 THEN '招牌菜' ELSE '非招牌菜' END AS 菜品类型,
+  SUM(oi.quantity) AS 销量
+FROM fact_order_item oi
+JOIN fact_order o ON oi.order_id = o.order_id
+JOIN dim_dish d ON oi.dish_id = d.dish_id
+JOIN dim_date dt ON o.date_id = dt.date_id
+WHERE o.order_status = '已完成'
+  AND dt.year = 2025
+  AND dt.month = 3
+GROUP BY d.is_signature
+ORDER BY d.is_signature DESC;
+2026-09-13 15:51:00.931 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:51:00.963 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品类型': '招牌菜', '销量': Decimal('1181')}, {'菜品类型': '非招牌菜', '销量': Decimal('6694')}]
+2026-09-13 15:51:00.974 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月各渠道的销售额占比', '销售额', '渠道']
+2026-09-13 15:51:12.707 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '复购率', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:51:21.077 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'fact_order.channel.自取', 'fact_order.channel.外卖', 'fact_order.order_status.已完成', 'fact_order.channel.堂食']
+2026-09-13 15:51:21.120 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_order_item', 'dim_dish', 'fact_store_traffic', 'dim_category']
+2026-09-13 15:51:21.120 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '复购率', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 15:51:23.292 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:51:25.307 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order']
+2026-09-13 15:51:25.313 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:51:25.313 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:51:35.918 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  f.channel AS `渠道`,
+  SUM(f.total_amount) / SUM(SUM(f.total_amount)) OVER () AS `销售额占比`
+FROM fact_order AS f
+JOIN dim_date AS d ON f.date_id = d.date_id
+WHERE f.order_status = '已完成'
+  AND d.`year` = 2025
+  AND d.`month` = 3
+GROUP BY f.channel
+ORDER BY `销售额占比` DESC;
+2026-09-13 15:51:35.929 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:51:35.941 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '堂食', '销售额占比': Decimal('0.560468')}, {'渠道': '外卖', '销售额占比': Decimal('0.301495')}, {'渠道': '自取', '销售额占比': Decimal('0.138036')}]
+2026-09-13 15:51:35.949 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['门店', '最高', '营业额', '2024 年 12 月营业额最高的门店']
+2026-09-13 15:51:40.924 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', 'GMV', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费', '毛利率']
+2026-09-13 15:51:46.512 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业']
+2026-09-13 15:51:46.542 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic', 'dim_dish', 'fact_order_item']
+2026-09-13 15:51:46.543 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', 'GMV', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费', '毛利率']
+2026-09-13 15:51:48.500 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 15:51:53.323 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 15:51:53.328 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:51:53.328 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:51:56.932 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.store_name AS 门店, SUM(fo.total_amount) AS 营业额
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+WHERE fo.order_status = '已完成'
+  AND fo.date_id BETWEEN 20241201 AND 20241231
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 营业额 DESC
+LIMIT 1;
+2026-09-13 15:51:56.939 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:51:56.954 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店': '南京新街口店', '营业额': Decimal('52416.25')}]
+2026-09-13 15:51:56.963 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['第一季度', '品类', '2025 年第一季度各品类的订单数', '订单数']
+2026-09-13 15:52:03.145 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '门店排名']
+2026-09-13 15:52:10.449 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4', 'dim_date.weekday.周一']
+2026-09-13 15:52:10.487 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_category', 'dim_dish', 'dim_store', 'fact_order_item', 'dim_member', 'fact_order', 'dim_date', 'fact_store_traffic']
+2026-09-13 15:52:10.487 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['订单数', '菜品销量', '客流转化率', 'GMV', '客单价', '人均消费', '门店排名']
+2026-09-13 15:52:11.895 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 15:52:23.241 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_category', 'dim_dish', 'fact_order_item', 'fact_order']
+2026-09-13 15:52:23.246 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:52:23.246 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:52:48.652 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT c.category_name AS 品类, COUNT(DISTINCT o.order_id) AS 订单数
+FROM fact_order o
+JOIN dim_date dt ON dt.date_id = o.date_id
+JOIN fact_order_item oi ON oi.order_id = o.order_id
+JOIN dim_dish d ON d.dish_id = oi.dish_id
+JOIN dim_category c ON c.category_id = d.category_id
+WHERE o.order_status = '已完成'
+  AND dt.year = 2025
+  AND dt.quarter = 'Q1'
+GROUP BY c.category_id, c.category_name
+ORDER BY 订单数 DESC;
+2026-09-13 15:52:48.659 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:52:48.790 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'品类': '川菜', '订单数': 1651}, {'品类': '粤菜', '订单数': 1433}, {'品类': '家常菜', '订单数': 1395}, {'品类': '凉拌菜', '订单数': 1355}, {'品类': '点心', '订单数': 1325}, {'品类': '特色小吃', '订单数': 1071}, {'品类': '米饭面食', '订单数': 1066}, {'品类': '茶饮', '订单数': 979}, {'品类': '白酒', '订单数': 709}, {'品类': '炖汤', '订单数': 706}, {'品类': '中式甜品', '订单数': 705}, {'品类': '炸物', '订单数': 703}, {'品类': '啤酒', '订单数': 698}, {'品类': '果汁', '订单数': 694}, {'品类': '卤味', '订单数': 688}, {'品类': '西式甜品', '订单数': 673}, {'品类': '例汤', '订单数': 630}]
+2026-09-13 15:52:48.799 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['最高', '门店', '单价', '2025 年 3 月客单价最高的 3 个门店']
+2026-09-13 15:52:54.294 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3']
+2026-09-13 15:52:56.599 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', '客单价', '人均消费', '订单数', 'GMV', '客流转化率', '桌均消费', '菜品销量']
+2026-09-13 15:53:03.396 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'fact_store_traffic', 'dim_dish', 'fact_order_item']
+2026-09-13 15:53:03.397 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', '客单价', '人均消费', '订单数', 'GMV', '客流转化率', '桌均消费', '菜品销量']
+2026-09-13 15:53:05.274 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 15:53:13.597 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store']
+2026-09-13 15:53:13.602 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 15:53:13.602 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 15:53:20.794 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  ds.store_name AS 门店,
+  SUM(fo.total_amount) / COUNT(*) AS 客单价
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.month = 3
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 客单价 DESC
+LIMIT 3;
+2026-09-13 15:53:20.800 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 15:53:20.811 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店': '上海浦东店', '客单价': Decimal('129.772750')}, {'门店': '成都春熙路店', '客单价': Decimal('127.039944')}, {'门店': '杭州西湖店', '客单价': Decimal('125.697343')}]
+2026-09-13 16:05:09.772 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.api.routers.query_router:query_handler:35 - 用户 admin 发起问数：统计 2025 年第一季度各大区的营业额，并按营业额从高到低排序
+2026-09-13 16:05:10.668 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['排序', '大区', '统计 2025 年第一季度各大区的营业额，并按营业额从高到低排序', '营业额', '统计', '第一季度']
+2026-09-13 16:05:16.852 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4', 'dim_store.region.华南', 'dim_store.region.华北', 'dim_store.region.西南', 'dim_store.status.营业', 'dim_store.region.华东']
+2026-09-13 16:05:26.132 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '菜品销量', '客单价', '订单数', '人均消费', '门店排名', '毛利率', '客流转化率']
+2026-09-13 16:05:26.179 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_store', 'dim_member', 'dim_date', 'dim_category', 'fact_order_item', 'dim_dish', 'fact_store_traffic']
+2026-09-13 16:05:26.180 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '菜品销量', '客单价', '订单数', '人均消费', '门店排名', '毛利率', '客流转化率']
+2026-09-13 16:05:28.397 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 16:05:36.050 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store', 'dim_date']
+2026-09-13 16:05:36.081 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 16:05:36.081 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 16:05:38.796 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT ds.region AS 大区,
+       SUM(fo.total_amount) AS 营业额
+FROM fact_order fo
+JOIN dim_store ds ON fo.store_id = ds.store_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE fo.order_status = '已完成'
+  AND dd.quarter = 'Q1'
+  AND dd.date_id BETWEEN 20250101 AND 20250331
+GROUP BY ds.region
+ORDER BY 营业额 DESC;
+2026-09-13 16:05:38.856 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 16:05:38.910 | INFO     | request_id - a03c7cba-0e08-4ecc-a8f5-3ab342690d15 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 21:10:57.428 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['菜品', '毛利率', '第一季度', '2025 年第一季度毛利率低于 30% 的菜品有哪些', '低于']
+2026-09-13 21:11:07.492 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', '客单价', '客流转化率', '订单数', '菜品销量', 'GMV']
+2026-09-13 21:11:12.367 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_category.parent_category.汤品', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜']
+2026-09-13 21:11:19.684 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_dish', 'fact_order_item', 'dim_category', 'dim_store', 'fact_order', 'fact_store_traffic', 'dim_member']
+2026-09-13 21:11:19.684 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', '客单价', '客流转化率', '订单数', '菜品销量', 'GMV']
+2026-09-13 21:11:24.214 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率']
+2026-09-13 21:11:24.638 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'dim_dish', 'fact_order_item', 'fact_order']
+2026-09-13 21:11:24.701 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:11:24.701 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:11:36.486 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT d.dish_name AS 菜品,
+       ROUND((SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0), 4) AS 毛利率
+FROM fact_order_item oi
+JOIN fact_order o ON oi.order_id = o.order_id
+JOIN dim_date dd ON o.date_id = dd.date_id
+JOIN dim_dish d ON oi.dish_id = d.dish_id
+WHERE o.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.quarter = 'Q1'
+GROUP BY d.dish_id, d.dish_name
+HAVING SUM(oi.amount) > 0
+   AND (SUM(oi.amount) - SUM(oi.cost_amount)) / SUM(oi.amount) < 0.30
+ORDER BY 毛利率 ASC;
+2026-09-13 21:11:36.563 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:11:36.759 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品': '茅台迎宾酒', '毛利率': Decimal('0.2380')}, {'菜品': '五粮春', '毛利率': Decimal('0.2397')}]
+2026-09-13 21:12:02.606 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '门店', '2025 年 3 月各门店的营业额排名', '排名']
+2026-09-13 21:12:09.372 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '门店排名', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 21:12:21.233 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'fact_order.order_status.已完成', 'dim_store.status.营业']
+2026-09-13 21:12:21.297 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:12:21.297 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '门店排名', '菜品销量', '客流转化率', '订单数', '客单价', '人均消费']
+2026-09-13 21:12:24.899 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_store']
+2026-09-13 21:12:42.122 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:12:42.168 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:12:42.168 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:12:46.611 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  ds.store_name AS 门店名称,
+  SUM(fo.total_amount) AS 营业额,
+  RANK() OVER (ORDER BY SUM(fo.total_amount) DESC) AS 排名
+FROM fact_order AS fo
+JOIN dim_date AS dd ON fo.date_id = dd.date_id
+JOIN dim_store AS ds ON fo.store_id = ds.store_id
+WHERE dd.year = 2025
+  AND dd.month = 3
+  AND fo.order_status = '已完成'
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 排名 ASC, 门店名称 ASC;
+2026-09-13 21:12:46.630 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:12:46.655 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '南京新街口店', '营业额': Decimal('59339.35'), '排名': 1}, {'门店名称': '深圳南山店', '营业额': Decimal('46536.45'), '排名': 2}, {'门店名称': '上海静安店', '营业额': Decimal('43350.25'), '排名': 3}, {'门店名称': '广州天河店', '营业额': Decimal('34944.25'), '排名': 4}, {'门店名称': '北京国贸店', '营业额': Decimal('27331.80'), '排名': 5}, {'门店名称': '杭州西湖店', '营业额': Decimal('26019.35'), '排名': 6}, {'门店名称': '上海浦东店', '营业额': Decimal('25954.55'), '排名': 7}, {'门店名称': '成都春熙路店', '营业额': Decimal('22740.15'), '排名': 8}]
+2026-09-13 21:12:46.664 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['大区', '营业额', '2025 年第一季度各大区的营业额是多少', '第一季度']
+2026-09-13 21:12:49.956 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:13:08.495 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_store.region.华东', 'dim_store.region.华南', 'dim_store.status.营业', 'dim_store.region.华北', 'dim_store.region.西南']
+2026-09-13 21:13:08.529 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:13:08.530 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:13:09.980 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:13:11.567 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_store']
+2026-09-13 21:13:11.572 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:13:11.572 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:13:13.562 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT ds.region AS 大区, SUM(fo.total_amount) AS 营业额
+FROM fact_order fo
+JOIN dim_date dd ON fo.date_id = dd.date_id
+JOIN dim_store ds ON fo.store_id = ds.store_id
+WHERE dd.year = 2025
+  AND dd.quarter = 'Q1'
+  AND fo.order_status = '已完成'
+GROUP BY ds.region;
+2026-09-13 21:13:13.568 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:13:13.601 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', '营业额': Decimal('476745.60')}, {'大区': '华南', '营业额': Decimal('234590.30')}, {'大区': '华北', '营业额': Decimal('84102.65')}, {'大区': '西南', '营业额': Decimal('67031.15')}]
+2026-09-13 21:13:13.613 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['单价', '堂食', '外卖', '2025 年 3 月堂食和外卖的客单价分别是多少']
+2026-09-13 21:13:18.672 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'fact_order.channel.外卖', 'fact_order.channel.堂食']
+2026-09-13 21:13:20.900 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客单价', '人均消费', '桌均消费', '客流转化率', '订单数', 'GMV', '菜品销量']
+2026-09-13 21:13:29.292 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:13:29.292 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客单价', '人均消费', '桌均消费', '客流转化率', '订单数', 'GMV', '菜品销量']
+2026-09-13 21:13:30.682 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 21:13:35.697 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date']
+2026-09-13 21:13:35.703 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:13:35.703 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:13:38.765 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT fo.channel AS 渠道,
+       ROUND(SUM(fo.total_amount) / NULLIF(COUNT(fo.order_id), 0), 2) AS 客单价
+FROM fact_order AS fo
+JOIN dim_date AS d ON fo.date_id = d.date_id
+WHERE fo.order_status = '已完成'
+  AND fo.channel IN ('堂食', '外卖')
+  AND d.year = 2025
+  AND d.month = 3
+GROUP BY fo.channel
+ORDER BY FIELD(fo.channel, '堂食', '外卖');
+2026-09-13 21:13:38.774 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:13:38.784 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '堂食', '客单价': Decimal('120.34')}, {'渠道': '外卖', '客单价': Decimal('120.86')}]
+2026-09-13 21:13:38.793 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['低于', '毛利率', '菜品', '第一季度', '2025 年第一季度毛利率低于 30% 的菜品有哪些']
+2026-09-13 21:13:48.209 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '复购率', '客单价', '订单数']
+2026-09-13 21:14:02.957 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_category.parent_category.汤品', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜']
+2026-09-13 21:14:02.993 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_store', 'dim_date', 'dim_member', 'fact_order_item', 'dim_dish', 'fact_order', 'dim_category', 'fact_store_traffic']
+2026-09-13 21:14:02.993 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '复购率', '客单价', '订单数']
+2026-09-13 21:14:04.482 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率']
+2026-09-13 21:14:07.757 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'fact_order_item', 'dim_dish', 'fact_order']
+2026-09-13 21:14:07.762 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:14:07.762 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:14:21.697 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  d.dish_name AS 菜品名称,
+  ROUND((SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0) * 100, 2) AS 毛利率
+FROM fact_order_item oi
+JOIN fact_order o ON oi.order_id = o.order_id
+JOIN dim_date dt ON o.date_id = dt.date_id
+JOIN dim_dish d ON oi.dish_id = d.dish_id
+WHERE o.order_status = '已完成'
+  AND dt.year = 2025
+  AND dt.quarter = 'Q1'
+GROUP BY d.dish_id, d.dish_name
+HAVING (SUM(oi.amount) - SUM(oi.cost_amount)) / NULLIF(SUM(oi.amount), 0) < 0.30
+ORDER BY 毛利率 ASC;
+2026-09-13 21:14:21.705 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:14:21.892 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品名称': '茅台迎宾酒', '毛利率': Decimal('23.80')}, {'菜品名称': '五粮春', '毛利率': Decimal('23.97')}]
+2026-09-13 21:14:21.902 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['工作日', '2025 年 3 月周末和工作日的客流转化率分别是多少', '转化率', '客流']
+2026-09-13 21:14:26.665 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['客流转化率', '人均消费', '客单价', 'GMV', '订单数', '菜品销量', '复购率', '毛利率']
+2026-09-13 21:14:35.520 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周四', 'dim_store.province.四川省', 'dim_date.quarter.Q3', 'dim_date.weekday.周三', 'dim_date.weekday.周一', 'dim_date.weekday.周日', 'dim_date.weekday.周二', 'dim_date.weekday.周五', 'dim_dish.dish_name.五粮春', 'dim_date.weekday.周六']
+2026-09-13 21:14:39.878 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'fact_store_traffic', 'fact_order', 'dim_dish']
+2026-09-13 21:14:39.878 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['客流转化率', '人均消费', '客单价', 'GMV', '订单数', '菜品销量', '复购率', '毛利率']
+2026-09-13 21:14:40.931 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客流转化率']
+2026-09-13 21:15:00.361 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'fact_store_traffic', 'fact_order']
+2026-09-13 21:15:00.366 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:15:00.367 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:15:20.069 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  CASE WHEN d.is_weekend = 1 THEN '周末' ELSE '工作日' END AS 日期类型,
+  SUM(COALESCE(o.order_cnt, 0)) / NULLIF(SUM(COALESCE(t.traffic, 0)), 0) AS 客流转化率
+FROM dim_date d
+LEFT JOIN (
+  SELECT date_id, COUNT(*) AS order_cnt
+  FROM fact_order
+  WHERE order_status = '已完成'
+    AND channel = '堂食'
+    AND date_id BETWEEN 20250301 AND 20250331
+  GROUP BY date_id
+) o ON d.date_id = o.date_id
+LEFT JOIN (
+  SELECT date_id, SUM(traffic) AS traffic
+  FROM fact_store_traffic
+  WHERE date_id BETWEEN 20250301 AND 20250331
+  GROUP BY date_id
+) t ON d.date_id = t.date_id
+WHERE d.year = 2025 AND d.month = 3
+GROUP BY d.is_weekend
+ORDER BY d.is_weekend;
+2026-09-13 21:15:20.089 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:15:20.117 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'日期类型': '工作日', '客流转化率': Decimal('0.0361')}, {'日期类型': '周末', '客流转化率': Decimal('0.0346')}]
+2026-09-13 21:15:20.126 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['单价', '会员', '各会员等级的客单价是多少']
+2026-09-13 21:15:29.026 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_member.member_level.铂金', 'dim_member.member_level.黄金', 'dim_member.member_level.普通', 'dim_member.member_level.白银']
+2026-09-13 21:15:30.801 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['人均消费', '客单价', '桌均消费', '订单数', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 21:15:31.485 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_member', 'dim_store', 'fact_store_traffic', 'dim_date']
+2026-09-13 21:15:31.486 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['人均消费', '客单价', '桌均消费', '订单数', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 21:15:32.540 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 21:15:37.932 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_member']
+2026-09-13 21:15:37.937 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:15:37.937 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:15:42.622 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  dm.member_level AS 会员等级,
+  ROUND(SUM(fo.total_amount) / COUNT(*), 2) AS 客单价
+FROM fact_order fo
+JOIN dim_member dm ON fo.member_id = dm.member_id
+WHERE fo.order_status = '已完成'
+GROUP BY dm.member_level
+ORDER BY dm.member_level;
+2026-09-13 21:15:42.664 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:15:42.791 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'会员等级': '普通', '客单价': Decimal('123.25')}, {'会员等级': '白银', '客单价': Decimal('120.79')}, {'会员等级': '铂金', '客单价': Decimal('118.54')}, {'会员等级': '黄金', '客单价': Decimal('119.11')}]
+2026-09-13 21:15:42.802 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '2025 年 1 月到 3 月每个月的营业额趋势', '趋势']
+2026-09-13 21:15:49.548 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:15:58.451 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_date.quarter.Q3', 'dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_store.status.营业']
+2026-09-13 21:15:58.482 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:15:58.482 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:16:00.241 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date']
+2026-09-13 21:16:00.252 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:16:00.257 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:16:00.257 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:16:02.238 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT d.month AS 月份, SUM(o.total_amount) AS 营业额
+FROM fact_order o
+JOIN dim_date d ON o.date_id = d.date_id
+WHERE d.year = 2025
+  AND d.month BETWEEN 1 AND 3
+  AND o.order_status = '已完成'
+GROUP BY d.month
+ORDER BY d.month;
+2026-09-13 21:16:02.243 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:16:02.260 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'月份': 1, '营业额': Decimal('304911.65')}, {'月份': 2, '营业额': Decimal('271341.90')}, {'月份': 3, '营业额': Decimal('286216.15')}]
+2026-09-13 21:16:02.303 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['毛利率', '品类', '2025 年 3 月各品类的销量和毛利率', '销量']
+2026-09-13 21:16:09.021 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3']
+2026-09-13 21:16:09.344 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '订单数', '客单价', '复购率', '门店排名']
+2026-09-13 21:16:17.596 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:16:17.596 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '订单数', '客单价', '复购率', '门店排名']
+2026-09-13 21:16:19.606 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率', '菜品销量']
+2026-09-13 21:16:27.070 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_category']
+2026-09-13 21:16:27.074 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:16:27.074 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:16:42.872 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  c.category_name AS 品类,
+  SUM(i.quantity) AS 销量,
+  ROUND((SUM(i.amount) - SUM(i.cost_amount)) / NULLIF(SUM(i.amount), 0), 4) AS 毛利率
+FROM fact_order_item i
+JOIN fact_order o ON i.order_id = o.order_id
+JOIN dim_date d ON o.date_id = d.date_id
+JOIN dim_dish di ON i.dish_id = di.dish_id
+JOIN dim_category c ON di.category_id = c.category_id
+WHERE o.order_status = '已完成'
+  AND d.year = 2025
+  AND d.month = 3
+GROUP BY c.category_name
+ORDER BY 销量 DESC;
+2026-09-13 21:16:42.879 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:16:42.917 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'品类': '川菜', '销量': Decimal('816'), '毛利率': Decimal('0.6312')}, {'品类': '点心', '销量': Decimal('697'), '毛利率': Decimal('0.5844')}, {'品类': '凉拌菜', '销量': Decimal('654'), '毛利率': Decimal('0.7496')}, {'品类': '家常菜', '销量': Decimal('647'), '毛利率': Decimal('0.6700')}, {'品类': '粤菜', '销量': Decimal('644'), '毛利率': Decimal('0.5242')}, {'品类': '特色小吃', '销量': Decimal('524'), '毛利率': Decimal('0.5874')}, {'品类': '米饭面食', '销量': Decimal('510'), '毛利率': Decimal('0.7299')}, {'品类': '茶饮', '销量': Decimal('477'), '毛利率': Decimal('0.8016')}, {'品类': '炸物', '销量': Decimal('380'), '毛利率': Decimal('0.5427')}, {'品类': '果汁', '销量': Decimal('346'), '毛利率': Decimal('0.6680')}, {'品类': '啤酒', '销量': Decimal('345'), '毛利率': Decimal('0.3394')}, {'品类': '白酒', '销量': Decimal('334'), '毛利率': Decimal('0.2387')}, {'品类': '炖汤', '销量': Decimal('323'), '毛利率': Decimal('0.4746')}, {'品类': '西式甜品', '销量': Decimal('310'), '毛利率': Decimal('0.5591')}, {'品类': '中式甜品', '销量': Decimal('307'), '毛利率': Decimal('0.6425')}, {'品类': '卤味', '销量': Decimal('281'), '毛利率': Decimal('0.5304')}, {'品类': '例汤', '销量': Decimal('280'), '毛利率': Decimal('0.6973')}]
+2026-09-13 21:16:42.926 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['城市', '华东地区', '2025 年 3 月华东地区各城市的桌均消费', '桌均', '消费']
+2026-09-13 21:16:47.480 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['桌均消费', '客单价', '人均消费', '订单数', 'GMV']
+2026-09-13 21:17:08.639 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_store.region.华东', 'fact_order.order_status.已完成']
+2026-09-13 21:17:18.361 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_store', 'dim_date', 'dim_member', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:17:18.362 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['桌均消费', '客单价', '人均消费', '订单数', 'GMV']
+2026-09-13 21:17:19.649 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['桌均消费']
+2026-09-13 21:17:24.497 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_store', 'dim_date', 'fact_store_traffic']
+2026-09-13 21:17:24.502 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:17:24.502 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:17:40.373 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：WITH order_agg AS (
+  SELECT s.city, SUM(o.total_amount) AS revenue
+  FROM fact_order o
+  JOIN dim_store s ON o.store_id = s.store_id
+  JOIN dim_date d ON o.date_id = d.date_id
+  WHERE o.order_status = '已完成'
+    AND d.year = 2025
+    AND d.month = 3
+    AND s.region = '华东'
+  GROUP BY s.city
+),
+traffic_agg AS (
+  SELECT s.city, SUM(t.table_count) AS table_count
+  FROM fact_store_traffic t
+  JOIN dim_store s ON t.store_id = s.store_id
+  JOIN dim_date d ON t.date_id = d.date_id
+  WHERE d.year = 2025
+    AND d.month = 3
+    AND s.region = '华东'
+  GROUP BY s.city
+)
+SELECT t.city AS 城市,
+       ROUND(COALESCE(o.revenue, 0) / NULLIF(t.table_count, 0), 2) AS 桌均消费
+FROM traffic_agg t
+LEFT JOIN order_agg o ON t.city = o.city
+ORDER BY t.city;
+2026-09-13 21:17:40.381 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:17:40.409 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'城市': '上海', '桌均消费': Decimal('26.18')}, {'城市': '南京', '桌均消费': Decimal('26.51')}, {'城市': '杭州', '桌均消费': Decimal('27.86')}]
+2026-09-13 21:17:40.432 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['毛利率', '2025 年 2 月直营店和加盟店的毛利率差异', '差异', '直营店', '加盟店']
+2026-09-13 21:17:44.169 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.store_type.直营', 'dim_store.store_type.加盟', 'dim_store.store_name.上海静安店', 'dim_store.store_name.杭州西湖店', 'dim_store.store_name.广州天河店', 'dim_store.store_name.深圳南山店', 'dim_store.store_name.北京国贸店', 'dim_store.store_name.成都春熙路店', 'dim_store.store_name.南京新街口店', 'dim_date.quarter.Q2', 'dim_store.store_name.上海浦东店', 'dim_store.store_name.苏州工业园店']
+2026-09-13 21:17:45.554 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '复购率', '门店排名']
+2026-09-13 21:17:57.715 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:17:57.715 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['毛利率', '客流转化率', 'GMV', '菜品销量', '复购率', '门店排名']
+2026-09-13 21:17:58.675 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['毛利率']
+2026-09-13 21:18:05.205 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'fact_order_item', 'dim_date', 'dim_store']
+2026-09-13 21:18:05.210 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:18:05.210 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:18:19.567 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：WITH revenue_by_type AS (
+  SELECT
+    ds.store_type,
+    SUM(fo.total_amount) AS revenue
+  FROM fact_order AS fo
+  JOIN dim_date AS dd ON fo.date_id = dd.date_id
+  JOIN dim_store AS ds ON fo.store_id = ds.store_id
+  WHERE fo.order_status = '已完成'
+    AND dd.year = 2025
+    AND dd.month = 2
+    AND ds.store_type IN ('直营', '加盟')
+  GROUP BY ds.store_type
+),
+cost_by_type AS (
+  SELECT
+    ds.store_type,
+    SUM(foi.cost_amount) AS cost
+  FROM fact_order AS fo
+  JOIN fact_order_item AS foi ON fo.order_id = foi.order_id
+  JOIN dim_date AS dd ON fo.date_id = dd.date_id
+  JOIN dim_store AS ds ON fo.store_id = ds.store_id
+  WHERE fo.order_status = '已完成'
+    AND dd.year = 2025
+    AND dd.month = 2
+    AND ds.store_type IN ('直营', '加盟')
+  GROUP BY ds.store_type
+),
+margin_by_type AS (
+  SELECT
+    r.store_type,
+    (r.revenue - COALESCE(c.cost, 0)) / NULLIF(r.revenue, 0) AS gross_margin_rate
+  FROM revenue_by_type AS r
+  LEFT JOIN cost_by_type AS c ON r.store_type = c.store_type
+)
+SELECT
+  ROUND(MAX(CASE WHEN store_type = '直营' THEN gross_margin_rate END) * 100, 2) AS `直营毛利率`,
+  ROUND(MAX(CASE WHEN store_type = '加盟' THEN gross_margin_rate END) * 100, 2) AS `加盟毛利率`,
+  ROUND(
+    (MAX(CASE WHEN store_type = '直营' THEN gross_margin_rate END)
+     - MAX(CASE WHEN store_type = '加盟' THEN gross_margin_rate END)) * 100,
+    2
+  ) AS `毛利率差异`
+FROM margin_by_type;
+2026-09-13 21:18:19.614 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:18:19.645 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'直营毛利率': Decimal('53.57'), '加盟毛利率': Decimal('50.98'), '毛利率差异': Decimal('2.59')}]
+2026-09-13 21:18:19.655 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月销量最高的 5 个菜品', '月销量', '菜品', '最高']
+2026-09-13 21:18:26.585 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', '门店排名', 'GMV', '订单数', '客流转化率', '毛利率', '桌均消费', '人均消费', '客单价', '复购率']
+2026-09-13 21:18:36.111 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_category.parent_category.汤品', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜', 'fact_order.order_status.已完成']
+2026-09-13 21:18:36.939 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'fact_order', 'fact_store_traffic', 'dim_dish', 'dim_category']
+2026-09-13 21:18:36.939 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', '门店排名', 'GMV', '订单数', '客流转化率', '毛利率', '桌均消费', '人均消费', '客单价', '复购率']
+2026-09-13 21:18:38.277 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['菜品销量']
+2026-09-13 21:18:42.825 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'fact_order_item', 'fact_order', 'dim_dish']
+2026-09-13 21:18:42.830 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:18:42.830 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:18:47.211 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  dd.dish_id AS 菜品ID,
+  dd.dish_name AS 菜品,
+  SUM(foi.quantity) AS 销量
+FROM fact_order_item AS foi
+JOIN fact_order AS fo ON foi.order_id = fo.order_id
+JOIN dim_dish AS dd ON foi.dish_id = dd.dish_id
+JOIN dim_date AS d ON fo.date_id = d.date_id
+WHERE d.year = 2025
+  AND d.month = 3
+  AND fo.order_status = '已完成'
+GROUP BY dd.dish_id, dd.dish_name
+ORDER BY 销量 DESC
+LIMIT 5;
+2026-09-13 21:18:47.254 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:18:47.282 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品ID': 'D035', '菜品': '薯条', '销量': Decimal('195')}, {'菜品ID': 'D034', '菜品': '炸鸡翅', '销量': Decimal('185')}, {'菜品ID': 'D020', '菜品': '牛肉炒面', '销量': Decimal('185')}, {'菜品ID': 'D037', '菜品': '煎饺', '销量': Decimal('184')}, {'菜品ID': 'D048', '菜品': '瑶柱蒸蛋', '销量': Decimal('183')}]
+2026-09-13 21:18:47.293 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月外卖和堂食的订单数对比', '对比', '堂食', '订单数', '外卖']
+2026-09-13 21:18:52.127 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'fact_order.channel.堂食', 'fact_order.channel.外卖']
+2026-09-13 21:18:54.203 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['订单数', '客流转化率', '桌均消费', '客单价', '菜品销量', 'GMV', '人均消费', '毛利率']
+2026-09-13 21:18:57.525 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'fact_order', 'dim_dish', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:18:57.526 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['订单数', '客流转化率', '桌均消费', '客单价', '菜品销量', 'GMV', '人均消费', '毛利率']
+2026-09-13 21:18:58.415 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 21:19:34.513 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order']
+2026-09-13 21:19:34.518 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:19:34.518 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:19:45.189 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  channel AS 渠道,
+  COUNT(DISTINCT order_id) AS 订单数
+FROM fact_order
+WHERE order_status = '已完成'
+  AND channel IN ('外卖', '堂食')
+  AND date_id BETWEEN 20250301 AND 20250331
+GROUP BY channel
+ORDER BY FIELD(channel, '外卖', '堂食');
+2026-09-13 21:19:45.233 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:19:45.245 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '外卖', '订单数': 714}, {'渠道': '堂食', '订单数': 1333}]
+2026-09-13 21:19:45.256 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月各门店的进店客流和订单数', '进店', '门店', '客流', '订单数']
+2026-09-13 21:19:50.917 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', '客流转化率', '订单数', '人均消费', '客单价', 'GMV', '菜品销量', '桌均消费']
+2026-09-13 21:19:59.600 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_store.store_name.上海静安店', 'dim_store.store_name.杭州西湖店', 'dim_store.store_name.广州天河店', 'dim_store.store_name.深圳南山店', 'dim_store.store_name.北京国贸店', 'dim_store.store_name.成都春熙路店', 'dim_store.store_name.南京新街口店', 'dim_store.store_name.上海浦东店', 'dim_store.store_name.苏州工业园店']
+2026-09-13 21:20:09.872 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'fact_store_traffic', 'fact_order', 'dim_dish']
+2026-09-13 21:20:09.872 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', '客流转化率', '订单数', '人均消费', '客单价', 'GMV', '菜品销量', '桌均消费']
+2026-09-13 21:20:14.600 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 21:20:16.235 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'dim_store', 'fact_store_traffic', 'fact_order']
+2026-09-13 21:20:16.240 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:20:16.240 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:20:26.471 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  ds.store_name AS 门店,
+  COALESCE(t.traffic, 0) AS 进店客流,
+  COALESCE(o.order_count, 0) AS 订单数
+FROM dim_store ds
+LEFT JOIN (
+  SELECT
+    fst.store_id,
+    SUM(fst.traffic) AS traffic
+  FROM fact_store_traffic fst
+  JOIN dim_date dd ON fst.date_id = dd.date_id
+  WHERE dd.year = 2025
+    AND dd.month = 3
+  GROUP BY fst.store_id
+) t ON ds.store_id = t.store_id
+LEFT JOIN (
+  SELECT
+    fo.store_id,
+    COUNT(DISTINCT fo.order_id) AS order_count
+  FROM fact_order fo
+  JOIN dim_date dd ON fo.date_id = dd.date_id
+  WHERE dd.year = 2025
+    AND dd.month = 3
+    AND fo.order_status = '已完成'
+  GROUP BY fo.store_id
+) o ON ds.store_id = o.store_id
+ORDER BY ds.store_name;
+2026-09-13 21:20:26.514 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:20:26.531 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店': '上海浦东店', '进店客流': Decimal('3247'), '订单数': 200}, {'门店': '上海静安店', '进店客流': Decimal('5952'), '订单数': 376}, {'门店': '北京国贸店', '进店客流': Decimal('3709'), '订单数': 230}, {'门店': '南京新街口店', '进店客流': Decimal('7611'), '订单数': 488}, {'门店': '广州天河店', '进店客流': Decimal('4444'), '订单数': 288}, {'门店': '成都春熙路店', '进店客流': Decimal('2932'), '订单数': 179}, {'门店': '杭州西湖店', '进店客流': Decimal('3261'), '订单数': 207}, {'门店': '深圳南山店', '进店客流': Decimal('6368'), '订单数': 407}, {'门店': '苏州工业园店', '进店客流': Decimal('0'), '订单数': 0}]
+2026-09-13 21:20:26.539 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月人均消费最高的门店是哪家', '门店', '最高', '消费']
+2026-09-13 21:20:36.482 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['人均消费', '客单价', '桌均消费', '门店排名', '订单数', '客流转化率', 'GMV', '菜品销量']
+2026-09-13 21:20:55.369 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['fact_order.order_status.已完成', 'dim_date.quarter.Q3']
+2026-09-13 21:20:55.398 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:20:55.398 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['人均消费', '客单价', '桌均消费', '门店排名', '订单数', '客流转化率', 'GMV', '菜品销量']
+2026-09-13 21:21:07.130 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['人均消费']
+2026-09-13 21:21:23.927 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_store']
+2026-09-13 21:21:23.932 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:21:23.932 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:21:33.537 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT s.store_name AS `门店名称`,
+       SUM(o.total_amount) / SUM(o.guest_count) AS `人均消费`
+FROM fact_order o
+JOIN dim_date d ON o.date_id = d.date_id
+JOIN dim_store s ON o.store_id = s.store_id
+WHERE d.year = 2025
+  AND d.month = 3
+  AND o.order_status = '已完成'
+  AND o.guest_count > 0
+GROUP BY s.store_id, s.store_name
+ORDER BY `人均消费` DESC
+LIMIT 1;
+2026-09-13 21:21:33.543 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:21:33.553 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '杭州西湖店', '人均消费': Decimal('41.130418')}]
+2026-09-13 21:21:33.562 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['季度', '营业额', '2024 年各季度的营业额']
+2026-09-13 21:21:36.219 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:21:42.533 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周二', 'dim_store.status.营业', 'dim_date.weekday.周三', 'dim_date.weekday.周一', 'dim_date.weekday.周四', 'dim_store.province.四川省']
+2026-09-13 21:21:42.561 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:21:42.561 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:21:43.503 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:21:44.731 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date']
+2026-09-13 21:21:44.736 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:21:44.736 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:21:45.912 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT d.quarter AS 季度, SUM(f.total_amount) AS 营业额
+FROM fact_order f
+JOIN dim_date d ON f.date_id = d.date_id
+WHERE f.order_status = '已完成'
+  AND d.year = 2024
+GROUP BY d.quarter
+ORDER BY d.quarter;
+2026-09-13 21:21:45.917 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:21:46.049 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'季度': 'Q1', '营业额': Decimal('800202.90')}, {'季度': 'Q2', '营业额': Decimal('784897.70')}, {'季度': 'Q3', '营业额': Decimal('778980.40')}, {'季度': 'Q4', '营业额': Decimal('858604.20')}]
+2026-09-13 21:21:46.059 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['对比', '销量', '招牌菜', '2025 年 3 月招牌菜和非招牌菜的销量对比']
+2026-09-13 21:21:49.673 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3', 'dim_category.parent_category.热菜', 'dim_category.category_name.家常菜', 'dim_category.category_name.凉拌菜']
+2026-09-13 21:21:52.102 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '复购率', '人均消费', '毛利率']
+2026-09-13 21:22:06.252 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'dim_category', 'fact_order', 'fact_store_traffic']
+2026-09-13 21:22:06.253 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', 'GMV', '订单数', '客流转化率', '客单价', '复购率', '人均消费', '毛利率']
+2026-09-13 21:22:07.365 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['菜品销量']
+2026-09-13 21:22:12.570 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_dish', 'dim_date', 'fact_order_item', 'fact_order']
+2026-09-13 21:22:12.575 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:22:12.575 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:22:15.540 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT CASE WHEN d.is_signature = 1 THEN '招牌菜' ELSE '非招牌菜' END AS 菜品类型,
+       SUM(foi.quantity) AS 菜品销量
+FROM fact_order_item foi
+JOIN fact_order fo ON foi.order_id = fo.order_id
+JOIN dim_date dd ON fo.date_id = dd.date_id
+JOIN dim_dish d ON foi.dish_id = d.dish_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.month = 3
+GROUP BY CASE WHEN d.is_signature = 1 THEN '招牌菜' ELSE '非招牌菜' END
+ORDER BY 菜品类型;
+2026-09-13 21:22:15.586 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:22:15.614 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'菜品类型': '招牌菜', '菜品销量': Decimal('1181')}, {'菜品类型': '非招牌菜', '菜品销量': Decimal('6694')}]
+2026-09-13 21:22:15.624 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年 3 月各渠道的销售额占比', '渠道', '销售额']
+2026-09-13 21:22:20.875 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['菜品销量', '毛利率', 'GMV', '复购率', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:22:36.250 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['fact_order.order_status.已完成', 'fact_order.channel.外卖', 'fact_order.channel.自取', 'fact_order.channel.堂食', 'dim_date.quarter.Q3']
+2026-09-13 21:22:36.287 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:22:36.287 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['菜品销量', '毛利率', 'GMV', '复购率', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:22:37.531 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:22:39.515 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date']
+2026-09-13 21:22:39.519 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:22:39.519 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:22:43.814 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT
+  fo.channel AS 渠道,
+  SUM(fo.total_amount) AS 销售额,
+  ROUND(SUM(fo.total_amount) * 100 / SUM(SUM(fo.total_amount)) OVER (), 2) AS 销售额占比
+FROM fact_order fo
+JOIN dim_date dd ON fo.date_id = dd.date_id
+WHERE dd.year = 2025
+  AND dd.month = 3
+  AND fo.order_status = '已完成'
+GROUP BY fo.channel
+ORDER BY 销售额 DESC;
+2026-09-13 21:22:43.849 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:22:43.860 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'渠道': '堂食', '销售额': Decimal('160415.10'), '销售额占比': Decimal('56.05')}, {'渠道': '外卖', '销售额': Decimal('86292.80'), '销售额占比': Decimal('30.15')}, {'渠道': '自取', '销售额': Decimal('39508.25'), '销售额占比': Decimal('13.80')}]
+2026-09-13 21:22:43.868 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['营业额', '门店', '2024 年 12 月营业额最高的门店', '最高']
+2026-09-13 21:22:50.181 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', '毛利率', '门店排名', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:22:53.792 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_store.status.营业']
+2026-09-13 21:22:53.823 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:22:53.823 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', '毛利率', '门店排名', '菜品销量', '订单数', '客流转化率', '客单价', '人均消费']
+2026-09-13 21:22:57.597 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-09-13 21:22:58.141 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_store']
+2026-09-13 21:22:58.146 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:22:58.146 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:23:01.763 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT ds.store_name AS 门店名称, SUM(fo.total_amount) AS 营业额
+FROM fact_order fo
+JOIN dim_date dd ON fo.date_id = dd.date_id
+JOIN dim_store ds ON fo.store_id = ds.store_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2024
+  AND dd.month = 12
+GROUP BY ds.store_id, ds.store_name
+ORDER BY 营业额 DESC
+LIMIT 1;
+2026-09-13 21:23:01.769 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:23:01.780 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店名称': '南京新街口店', '营业额': Decimal('52416.25')}]
+2026-09-13 21:23:01.788 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['2025 年第一季度各品类的订单数', '品类', '订单数', '第一季度']
+2026-09-13 21:23:07.192 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['订单数', '菜品销量', 'GMV', '客流转化率', '客单价', '人均消费', '门店排名', '桌均消费']
+2026-09-13 21:23:21.571 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.weekday.周一', 'dim_date.quarter.Q1', 'dim_date.quarter.Q2', 'dim_date.quarter.Q3', 'dim_date.quarter.Q4']
+2026-09-13 21:23:21.607 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['dim_date', 'dim_store', 'dim_member', 'fact_order_item', 'fact_order', 'dim_dish', 'fact_store_traffic', 'dim_category']
+2026-09-13 21:23:21.607 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['订单数', '菜品销量', 'GMV', '客流转化率', '客单价', '人均消费', '门店排名', '桌均消费']
+2026-09-13 21:23:23.099 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['订单数']
+2026-09-13 21:23:34.330 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['dim_date', 'fact_order_item', 'fact_order', 'dim_dish', 'dim_category']
+2026-09-13 21:23:34.335 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:23:34.336 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:23:38.407 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT dc.category_name AS 品类, COUNT(DISTINCT fo.order_id) AS 订单数
+FROM fact_order fo
+JOIN dim_date dd ON fo.date_id = dd.date_id
+JOIN fact_order_item foi ON fo.order_id = foi.order_id
+JOIN dim_dish d ON foi.dish_id = d.dish_id
+JOIN dim_category dc ON d.category_id = dc.category_id
+WHERE fo.order_status = '已完成'
+  AND dd.year = 2025
+  AND dd.quarter = 'Q1'
+GROUP BY dc.category_name
+ORDER BY 订单数 DESC;
+2026-09-13 21:23:38.414 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:23:38.530 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'品类': '川菜', '订单数': 1651}, {'品类': '粤菜', '订单数': 1433}, {'品类': '家常菜', '订单数': 1395}, {'品类': '凉拌菜', '订单数': 1355}, {'品类': '点心', '订单数': 1325}, {'品类': '特色小吃', '订单数': 1071}, {'品类': '米饭面食', '订单数': 1066}, {'品类': '茶饮', '订单数': 979}, {'品类': '白酒', '订单数': 709}, {'品类': '炖汤', '订单数': 706}, {'品类': '中式甜品', '订单数': 705}, {'品类': '炸物', '订单数': 703}, {'品类': '啤酒', '订单数': 698}, {'品类': '果汁', '订单数': 694}, {'品类': '卤味', '订单数': 688}, {'品类': '西式甜品', '订单数': 673}, {'品类': '例汤', '订单数': 630}]
+2026-09-13 21:23:38.540 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['单价', '门店', '2025 年 3 月客单价最高的 3 个门店', '最高']
+2026-09-13 21:23:46.562 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_date.quarter.Q3']
+2026-09-13 21:23:52.009 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['门店排名', '人均消费', '客单价', '桌均消费', '订单数', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 21:23:52.966 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'fact_order_item', 'dim_dish', 'dim_date', 'dim_store', 'dim_member', 'fact_store_traffic']
+2026-09-13 21:23:52.966 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['门店排名', '人均消费', '客单价', '桌均消费', '订单数', 'GMV', '客流转化率', '菜品销量']
+2026-09-13 21:23:54.459 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['客单价']
+2026-09-13 21:23:58.395 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_store']
+2026-09-13 21:23:58.400 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-09-13 21:23:58.400 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-09-13', 'weekday': 'Sunday', 'quarter': 'Q3'}
+2026-09-13 21:24:02.101 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:67 - 生成的SQL：SELECT s.store_id AS 门店ID, s.store_name AS 门店名称, SUM(o.total_amount) / COUNT(*) AS 客单价
+FROM fact_order o
+JOIN dim_date d ON o.date_id = d.date_id
+JOIN dim_store s ON o.store_id = s.store_id
+WHERE o.order_status = '已完成'
+  AND d.year = 2025
+  AND d.month = 3
+GROUP BY s.store_id, s.store_name
+ORDER BY 客单价 DESC
+LIMIT 3;
+2026-09-13 21:24:02.106 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-09-13 21:24:02.118 | INFO     | request_id - 1 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'门店ID': 'S002', '门店名称': '上海浦东店', '客单价': Decimal('129.772750')}, {'门店ID': 'S008', '门店名称': '成都春熙路店', '客单价': Decimal('127.039944')}, {'门店ID': 'S003', '门店名称': '杭州西湖店', '客单价': Decimal('125.697343')}]
